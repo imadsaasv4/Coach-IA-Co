@@ -1,0 +1,185 @@
+Améliore le design et l'expérience utilisateur de mon application SaaS "Coach IA" qui permet de générer des séances d'entraînement avec l'IA.
+
+OBJECTIF :
+Rendre l'interface plus dynamique, plus moderne et plus fluide tout en gardant un design simple et professionnel.
+
+--------------------------------
+
+1. ÉCRAN D'ACCUEIL
+
+Améliorer la section principale :
+
+- Ajouter un dégradé (gradient doux) sur le fond pour donner plus de vie à l'interface.
+- Le gradient doit rester discret et professionnel (bleu foncé → vert).
+- Ne pas modifier la couleur de la police.
+
+Titre principal :
+
+Remplacer par :
+
+"Créez vos séances d'entraînement en 30 secondes avec l'IA"
+
+Le titre doit être bien centré et très visible.
+
+Sous-titre :
+
+"L'intelligence artificielle au service des coachs sportifs. Générez des entraînements personnalisés adaptés à votre équipe, votre matériel et vos objectifs."
+
+Bouton principal :
+
+Créer un bouton très visible :
+
+"Créer ma séance ⚡"
+
+--------------------------------
+
+2. RENDRE L'INTERFACE PLUS DYNAMIQUE
+
+Ajouter des animations légères :
+
+- animation au survol des boutons
+- légère animation quand un choix est sélectionné
+- apparition fluide des sections
+- barre de progression animée
+
+Les cartes sélectionnées doivent :
+
+- légèrement s'agrandir
+- avoir un glow vert
+- afficher un check discret
+
+--------------------------------
+
+3. AMÉLIORATION DU FORMULAIRE
+
+Ajouter des emojis pour rendre l'expérience plus visuelle.
+
+Exemples :
+
+Objectif de séance :
+
+🔥 Explosivité  
+⚡ Vitesse  
+🎯 Technique  
+💪 Physique  
+🤝 Cohésion  
+
+Matériel disponible :
+
+⚽ Ballons  
+🟡 Plots  
+🔵 Coupelles  
+🥅 Mini-buts  
+🏃 Échelle de vitesse  
+🧱 Mannequins  
+
+Infrastructure :
+
+🏟 Terrain complet  
+⚽ Demi-terrain  
+🏊 Bassin 25m  
+🏊 Bassin 50m  
+
+--------------------------------
+
+4. DURÉE DE SÉANCE
+
+Remplacer les minutes par ces choix :
+
+30 minutes  
+1 heure  
+1h30  
+2 heures
+
+--------------------------------
+
+5. ORGANISATION DE LA SÉANCE
+
+Ajouter une nouvelle section :
+
+"Organiser la séance"
+
+Le coach peut organiser les blocs :
+
+Échauffement  
+Technique  
+Physique  
+Match / Jeu  
+Retour au calme  
+
+Fonctionnalités :
+
+- drag & drop pour changer l'ordre
+- possibilité de supprimer un bloc
+- possibilité de modifier l'organisation
+
+--------------------------------
+
+6. PAGE DE RÉSULTAT
+
+Quand la séance est générée afficher :
+
+Titre :
+
+"Votre séance est prête 🎯"
+
+Afficher les blocs :
+
+- échauffement
+- exercices
+- match
+- retour au calme
+
+Ajouter boutons :
+
+Partager  
+Exporter PDF  
+Sauvegarder  
+
+--------------------------------
+
+7. PAGE PRIX
+
+Afficher une offre simple :
+
+Plan Starter
+
+9,99 € / mois
+
+Inclut :
+
+✔ Génération illimitée de séances  
+✔ Exercices générés par IA  
+✔ Schémas tactiques  
+✔ Sauvegarde des séances  
+✔ Export PDF  
+
+Boutons :
+
+"Débloquer ma séance"
+
+et
+
+"Essayer gratuitement"
+
+--------------------------------
+
+8. UX DESIGN
+
+Objectif design :
+
+- interface simple
+- design moderne
+- style SaaS professionnel
+- interface optimisée mobile
+- utilisation d'animations légères pour rendre l'app plus vivante
+
+Couleurs principales :
+
+vert sportif  
+bleu foncé  
+fond sombre moderne
+
+--------------------------------
+
+Le résultat doit ressembler à un SaaS moderne pour coachs sportifs, simple à utiliser, dynamique et professionnel.

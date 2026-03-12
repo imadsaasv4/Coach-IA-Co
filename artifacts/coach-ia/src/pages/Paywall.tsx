@@ -71,23 +71,49 @@ export default function Paywall() {
               <div className="w-20 h-20 rounded-full bg-green-500/20 flex items-center justify-center mb-6">
                 <CheckCircle2 className="w-10 h-10 text-green-500" />
               </div>
-              <h2 className="text-3xl font-black font-display mb-4">Votre séance est prête !</h2>
+              <h2 className="text-3xl font-black font-display mb-2">Votre séance est prête 🎯</h2>
               <p className="text-muted-foreground mb-8 text-lg">
-                Nous avons sélectionné et agencé les meilleurs exercices pour atteindre vos objectifs d'aujourd'hui.
+                Coach IA a sélectionné les meilleurs exercices pour vous.
               </p>
               
-              <div className="w-full space-y-4">
-                {/* Mock Paywall Button */}
+              <div className="w-full bg-card border border-primary/30 rounded-2xl p-6 shadow-lg shadow-primary/10 mb-6 text-left">
+                <div className="text-xl font-bold mb-1">Plan Starter</div>
+                <div className="text-3xl font-black text-primary mb-6">9,99 € <span className="text-sm font-normal text-muted-foreground">/ mois</span></div>
+                
+                <ul className="space-y-3 mb-6">
+                  {[
+                    "Génération illimitée de séances",
+                    "Exercices générés par IA",
+                    "Schémas tactiques",
+                    "Sauvegarde des séances",
+                    "Export PDF"
+                  ].map((feature, i) => (
+                    <li key={i} className="flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
+                      <span className="font-medium">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              <div className="w-full space-y-3">
                 <Button 
                   size="lg" 
-                  className="w-full rounded-xl py-6 text-lg font-bold shadow-xl hover:-translate-y-1 transition-transform"
+                  className="w-full rounded-xl py-6 text-lg font-bold shadow-xl hover:-translate-y-1 transition-transform bg-primary hover:bg-primary/90 text-primary-foreground"
                   onClick={handleUnlock}
                 >
-                  <Lock className="w-5 h-5 mr-2" />
-                  Débloquer la séance
+                  Débloquer ma séance
                 </Button>
-                <p className="text-xs text-muted-foreground">
-                  *Ceci est une démo. L'accès est gratuit pour l'instant.
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="w-full rounded-xl py-6 text-lg font-bold hover:-translate-y-1 transition-transform"
+                  onClick={handleUnlock}
+                >
+                  Essayer gratuitement
+                </Button>
+                <p className="text-xs text-muted-foreground pt-2">
+                  *Démo gratuite — aucune carte bancaire requise
                 </p>
               </div>
             </div>

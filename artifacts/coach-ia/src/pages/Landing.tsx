@@ -9,7 +9,7 @@ export default function Landing() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden">
+    <div className="min-h-screen flex flex-col relative overflow-hidden bg-gradient-to-br from-[#0a1628] via-background to-[#0a1f12]">
       {/* Background decorations */}
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[40%] h-[60%] bg-accent/20 blur-[120px] rounded-full pointer-events-none" />
@@ -33,14 +33,14 @@ export default function Landing() {
               </div>
               
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-black leading-[1.1] mb-6">
-                Créez des séances <br/>
-                <span className="text-gradient-primary">Pro en 30 secondes</span>
+                Créez vos séances d'entraînement <br/>
+                <span className="text-gradient-primary">en 30 secondes avec l'IA</span>
               </h1>
               
               <p className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl">
                 L'intelligence artificielle au service des coachs sportifs. 
                 Générez des entraînements personnalisés adaptés à votre équipe, 
-                votre matériel et vos objectifs, instantanément.
+                votre matériel et vos objectifs.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
@@ -49,7 +49,7 @@ export default function Landing() {
                   className="rounded-full px-8 py-6 text-lg font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-1 transition-all"
                   onClick={() => setLocation("/create")}
                 >
-                  Commencer ma séance <ArrowRight className="ml-2 w-5 h-5" />
+                  Créer ma séance ⚡ <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
                 <Button 
                   size="lg" 
@@ -73,7 +73,7 @@ export default function Landing() {
               {/* Using Unsplash for premium sports visual */}
               {/* dark atmospheric soccer field at night */}
               <img 
-                src="https://pixabay.com/get/g4c199cb47c2324752f981e7adcdbaa812d7384be70da2847b70d65dc6a665165b5f844c88355b7e8341242e19dc04ad7d41f156b92f4b3d581ac7bdfc47357e3_1280.jpg" 
+                src="/images/abstract-green.png" 
                 alt="Terrain de sport" 
                 className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000"
               />
@@ -130,12 +130,12 @@ export default function Landing() {
                 { icon: BrainCircuit, title: "IA Structurée", desc: "Les séances respectent les courbes physiologiques et les principes d'entraînement modernes." },
                 { icon: Trophy, title: "Base de données", desc: "Des centaines d'exercices professionnels détaillés pour le Football et la Natation." }
               ].map((f, i) => (
-                <div key={i} className="bg-background rounded-2xl p-8 border border-border shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+                <div key={i} className="bg-background rounded-2xl p-8 border border-border shadow-sm hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-l-4 hover:border-l-primary flex flex-col h-full">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
                     <f.icon className="w-6 h-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-3">{f.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{f.desc}</p>
+                  <p className="text-muted-foreground leading-relaxed flex-grow">{f.desc}</p>
                 </div>
               ))}
             </div>

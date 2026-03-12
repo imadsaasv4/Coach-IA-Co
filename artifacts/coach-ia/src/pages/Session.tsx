@@ -6,6 +6,7 @@ import { Button } from "../components/ui/button";
 import { Download, Share2, BookmarkPlus, BookmarkCheck, ThumbsUp, ThumbsDown, Clock, Users, Target, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "../hooks/use-toast";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function SessionDisplay() {
   const [, setLocation] = useLocation();
@@ -229,6 +230,12 @@ export default function SessionDisplay() {
             <h3 className="text-xl font-bold">Merci pour votre retour !</h3>
           </div>
         )}
+        
+        <div className="mt-8 text-center print:hidden">
+          <Button variant="outline" size="lg" className="rounded-xl" onClick={() => setLocation("/create")}>
+            🔄 Générer une autre séance
+          </Button>
+        </div>
       </main>
     </div>
   );

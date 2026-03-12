@@ -5,7 +5,7 @@ import { useStore } from "../store/useStore";
 import { Sport, SessionParams, Intensity } from "../data/types";
 import { Header } from "../components/layout/Header";
 import { Button } from "../components/ui/button";
-import { ArrowLeft, ArrowRight, Check, Waves, Activity, GripVertical, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Waves, Activity, GripVertical, Eye, EyeOff, CheckCircle2 } from "lucide-react";
 import { Slider } from "../components/ui/slider";
 import { cn } from "@/lib/utils";
 
@@ -17,9 +17,9 @@ const SPORT_CONFIG = {
     color: "primary",
     themeClass: "", // uses default green
     icon: Activity,
-    objectives: ["Vitesse", "Finition", "Technique", "Tactique", "Endurance", "Passes", "Duel", "Transition"],
-    equipment: ["Ballons", "Plots", "Coupelles", "Chasubles", "Buts", "Mur de rebond", "Cibles de tir", "Parachute vitesse", "Mannequin coup franc"],
-    fields: ["Terrain complet", "Demi terrain", "City stade", "Gymnase"],
+    objectives: ["⚡ Vitesse", "🎯 Finition", "🎮 Technique", "🧠 Tactique", "📈 Endurance", "🔁 Passes", "⚔️ Duel", "🔄 Transition"],
+    equipment: ["⚽ Ballons", "🔺 Plots", "📍 Coupelles", "🦺 Chasubles", "🥅 Buts", "🧱 Mur de rebond", "🎯 Cibles de tir", "🏃 Parachute vitesse", "🪢 Corde à sauter", "🧍 Mannequin"],
+    fields: ["🏟️ Terrain complet", "⚽ Demi terrain", "🏙️ City stade", "🏋️ Gymnase"],
     levels: ["Débutant", "Intermédiaire", "Avancé", "Elite", "R1", "R2", "R3", "N1", "N2", "N3", "U15", "U18"],
     ages: ["U6-U8", "U9-U10", "U11-U12", "U15-U16", "U17-U18", "Senior"],
     contexts: ["Avant match", "Après match", "Préparation physique", "Récupération", "Entraînement standard"]
@@ -28,9 +28,9 @@ const SPORT_CONFIG = {
     color: "accent",
     themeClass: "theme-swimming", // uses blue
     icon: Waves,
-    objectives: ["Technique", "Vitesse", "Endurance", "Coordination", "Efficacité"],
-    equipment: ["Pull buoy", "Planche", "Palmes", "Plaquettes", "Élastique résistance", "Tempo trainer"],
-    pools: ["Piscine 25m", "Piscine 50m", "Piscine 100m (open water)"],
+    objectives: ["🏊 Technique", "💨 Vitesse", "🫁 Endurance", "⚙️ Coordination", "🌊 Efficacité"],
+    equipment: ["🏊 Pull buoy", "🦶 Planche", "🦈 Palmes", "🧤 Plaquettes", "🪢 Élastique résistance", "🎯 Tempo trainer"],
+    pools: ["🏊 Piscine 25m", "🏊‍♂️ Piscine 50m", "🌊 Piscine 100m (open water)"],
     levels: ["Débutant", "Intermédiaire", "Avancé", "Compétition"],
     contexts: ["Avant compétition", "Après compétition", "Endurance de base", "Technique", "Récupération"],
     blocks: ["Échauffement", "Technique", "Physique", "Exercice principal", "Retour au calme"]
@@ -99,21 +99,23 @@ export default function Create() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <button
         className={cn(
-          "h-64 rounded-3xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all hover:shadow-xl",
-          currentParams.sport === "football" ? "border-green-500 bg-green-500/10" : "border-border bg-card hover:border-green-500/50"
+          "relative h-64 rounded-3xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all duration-200 hover:shadow-xl",
+          currentParams.sport === "football" ? "border-primary bg-primary/15 scale-[1.04] ring-2 ring-primary shadow-lg shadow-primary/30" : "border-border bg-card hover:border-primary/50"
         )}
         onClick={() => { updateParams({ sport: "football" }); nextStep(); }}
       >
-        <Activity className={cn("w-16 h-16", currentParams.sport === "football" ? "text-green-500" : "text-muted-foreground")} />
+        {currentParams.sport === "football" && <CheckCircle2 className="absolute top-4 right-4 text-primary w-6 h-6" />}
+        <Activity className={cn("w-16 h-16", currentParams.sport === "football" ? "text-primary" : "text-muted-foreground")} />
         <h3 className="text-2xl font-bold font-display">Football</h3>
       </button>
       <button
         className={cn(
-          "h-64 rounded-3xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all hover:shadow-xl",
-          currentParams.sport === "swimming" ? "border-blue-500 bg-blue-500/10" : "border-border bg-card hover:border-blue-500/50"
+          "relative h-64 rounded-3xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all duration-200 hover:shadow-xl",
+          currentParams.sport === "swimming" ? "border-blue-500 bg-blue-500/15 scale-[1.04] ring-2 ring-blue-500 shadow-lg shadow-blue-500/30" : "border-border bg-card hover:border-blue-500/50"
         )}
         onClick={() => { updateParams({ sport: "swimming" }); nextStep(); }}
       >
+        {currentParams.sport === "swimming" && <CheckCircle2 className="absolute top-4 right-4 text-blue-500 w-6 h-6" />}
         <Waves className={cn("w-16 h-16", currentParams.sport === "swimming" ? "text-blue-500" : "text-muted-foreground")} />
         <h3 className="text-2xl font-bold font-display">Natation</h3>
       </button>
@@ -137,12 +139,13 @@ export default function Create() {
             key={opt}
             onClick={() => onChange(opt)}
             className={cn(
-              "px-4 py-4 rounded-xl border text-sm font-medium transition-all",
+              "relative px-4 py-4 rounded-xl border text-sm font-medium transition-all duration-200",
               isSelected 
-                ? "border-primary bg-primary/10 text-foreground shadow-sm shadow-primary/20" 
+                ? "border-primary bg-primary/10 text-foreground shadow-lg shadow-primary/30 scale-[1.03]" 
                 : "border-border bg-card text-muted-foreground hover:bg-muted"
             )}
           >
+            {isSelected && <CheckCircle2 className="absolute top-1.5 right-1.5 w-4 h-4 text-primary" />}
             {opt}
           </button>
         )
@@ -178,16 +181,39 @@ export default function Create() {
               />
             </div>
           );
-        case 4:
+        case 4: {
+          const durationOptions = [
+            { value: 30, label: "30 minutes" },
+            { value: 60, label: "1 heure" },
+            { value: 90, label: "1h30" },
+            { value: 120, label: "2 heures" }
+          ];
           return (
             <div className="space-y-6">
               <h2 className="text-2xl font-bold">Durée de la séance</h2>
-              {renderSelectionGrid(["30", "60", "90", "120"], currentParams.duration?.toString() || "60", 
-                (val) => updateParams({ duration: parseInt(val) })
-              )}
-              <p className="text-muted-foreground text-center mt-4">En minutes</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {durationOptions.map(opt => {
+                  const isSelected = currentParams.duration === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      onClick={() => updateParams({ duration: opt.value })}
+                      className={cn(
+                        "relative px-4 py-4 rounded-xl border text-sm font-medium transition-all duration-200",
+                        isSelected
+                          ? "border-primary bg-primary/10 text-foreground shadow-lg shadow-primary/30 scale-[1.03]"
+                          : "border-border bg-card text-muted-foreground hover:bg-muted"
+                      )}
+                    >
+                      {isSelected && <CheckCircle2 className="absolute top-1.5 right-1.5 w-4 h-4 text-primary" />}
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           );
+        }
         case 5:
           return (
             <div className="space-y-6">
@@ -284,16 +310,39 @@ export default function Create() {
               />
             </div>
           );
-        case 4:
+        case 4: {
+          const durationOptions = [
+            { value: 30, label: "30 minutes" },
+            { value: 60, label: "1 heure" },
+            { value: 90, label: "1h30" },
+            { value: 120, label: "2 heures" }
+          ];
           return (
             <div className="space-y-6">
               <h2 className="text-2xl font-bold">Durée de la séance</h2>
-              {renderSelectionGrid(["30", "60", "90", "120"], currentParams.duration?.toString() || "60", 
-                (val) => updateParams({ duration: parseInt(val) })
-              )}
-              <p className="text-muted-foreground text-center mt-4">En minutes</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {durationOptions.map(opt => {
+                  const isSelected = currentParams.duration === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      onClick={() => updateParams({ duration: opt.value })}
+                      className={cn(
+                        "relative px-4 py-4 rounded-xl border text-sm font-medium transition-all duration-200",
+                        isSelected
+                          ? "border-primary bg-primary/10 text-foreground shadow-lg shadow-primary/30 scale-[1.03]"
+                          : "border-border bg-card text-muted-foreground hover:bg-muted"
+                      )}
+                    >
+                      {isSelected && <CheckCircle2 className="absolute top-1.5 right-1.5 w-4 h-4 text-primary" />}
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           );
+        }
         case 5:
           return (
             <div className="space-y-6">
@@ -419,7 +468,7 @@ export default function Create() {
           </div>
           <div className="h-2 bg-muted rounded-full overflow-hidden">
             <div 
-              className="h-full bg-primary transition-all duration-500 ease-out rounded-full"
+              className="h-full bg-gradient-to-r from-green-600 to-primary transition-all duration-500 ease-out rounded-full"
               style={{ width: `${(step / maxSteps) * 100}%` }}
             />
           </div>
