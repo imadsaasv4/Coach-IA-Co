@@ -160,11 +160,11 @@ export const footballExercises: Exercise[] = [
     sport: "football"
   },
 
-  // Jeu
+  // Match
   {
-    id: "f_jeu_1",
-    title: "Jeu réduit 5v5 haute intensité",
-    category: "Jeu",
+    id: "f_match_1",
+    title: "Match réduit 5v5 haute intensité",
+    category: "Match",
     players_min: 10,
     players_max: 14,
     equipment: ["Ballons", "Chasubles", "Buts"],
@@ -177,9 +177,9 @@ export const footballExercises: Exercise[] = [
     sport: "football"
   },
   {
-    id: "f_jeu_2",
+    id: "f_match_2",
     title: "Match à thème : Buts de la tête comptent double",
-    category: "Jeu",
+    category: "Match",
     players_min: 14,
     players_max: 22,
     equipment: ["Ballons", "Chasubles", "Buts"],
@@ -189,6 +189,36 @@ export const footballExercises: Exercise[] = [
     duration: 25,
     instructions: "Match normal à 7v7 ou 11v11. Incite le jeu sur les couloirs et les centres.",
     details: "L'équipe défendante doit travailler sur le pressing des ailiers pour empêcher les centres.",
+    sport: "football"
+  },
+  {
+    id: "f_match_3",
+    title: "Match libre 11v11",
+    category: "Match",
+    players_min: 18,
+    players_max: 22,
+    equipment: ["Ballons", "Chasubles", "Buts"],
+    field: ["Terrain complet"],
+    intensity: "Haute",
+    objectives: ["Tactique", "Transition", "Finition", "Passes"],
+    duration: 30,
+    instructions: "Match complet sans contrainte de touches. L'entraîneur intervient pour corriger les automatismes tactiques (positions, transitions, relances).",
+    details: "Idéal en fin de semaine pour fixer les acquis de l'entraînement.",
+    sport: "football"
+  },
+  {
+    id: "f_match_4",
+    title: "Match conditionné : Passe obligatoire dans les pieds",
+    category: "Match",
+    players_min: 10,
+    players_max: 18,
+    equipment: ["Ballons", "Chasubles", "Buts"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Moyenne",
+    objectives: ["Passes", "Tactique"],
+    duration: 20,
+    instructions: "Match à 6v6 ou 8v8. Règle : chaque joueur doit avoir reçu une passe dans les pieds avant de finir. Passe en profondeur interdite tant que la règle n'est pas respectée.",
+    details: "Favorise la construction du jeu court et la recherche du porteur de balle.",
     sport: "football"
   },
 

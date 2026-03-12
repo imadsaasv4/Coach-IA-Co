@@ -96,10 +96,10 @@ export default function Create() {
   // --- Step Renderers --- //
 
   const renderStep1 = () => (
-    <div className="grid grid-cols-2 gap-4 max-w-2xl mx-auto w-full">
+    <div className="grid grid-cols-2 gap-6 max-w-2xl mx-auto w-full">
       <button
         className={cn(
-          "relative h-48 rounded-2xl border-2 p-6 flex flex-col items-center justify-center gap-3 transition-all duration-200 hover:shadow-xl hover:scale-[1.02]",
+          "relative h-72 rounded-2xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all duration-200 hover:shadow-xl hover:scale-[1.02]",
           currentParams.sport === "football"
             ? "border-primary bg-primary/15 scale-[1.05] ring-2 ring-primary shadow-lg shadow-primary/40"
             : "border-border bg-card hover:border-primary/50"
@@ -107,14 +107,14 @@ export default function Create() {
         onClick={() => { updateParams({ sport: "football" }); nextStep(); }}
       >
         {currentParams.sport === "football" && (
-          <CheckCircle2 className="absolute top-3 right-3 text-primary w-5 h-5" />
+          <CheckCircle2 className="absolute top-4 right-4 text-primary w-6 h-6" />
         )}
-        <span className="text-5xl">⚽</span>
-        <h3 className="text-xl font-bold font-display">Football</h3>
+        <span className="text-7xl">⚽</span>
+        <h3 className="text-2xl font-bold font-display">Football</h3>
       </button>
       <button
         className={cn(
-          "relative h-48 rounded-2xl border-2 p-6 flex flex-col items-center justify-center gap-3 transition-all duration-200 hover:shadow-xl hover:scale-[1.02]",
+          "relative h-72 rounded-2xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all duration-200 hover:shadow-xl hover:scale-[1.02]",
           currentParams.sport === "swimming"
             ? "border-blue-500 bg-blue-500/15 scale-[1.05] ring-2 ring-blue-500 shadow-lg shadow-blue-500/40"
             : "border-border bg-card hover:border-blue-500/50"
@@ -122,10 +122,10 @@ export default function Create() {
         onClick={() => { updateParams({ sport: "swimming" }); nextStep(); }}
       >
         {currentParams.sport === "swimming" && (
-          <CheckCircle2 className="absolute top-3 right-3 text-blue-500 w-5 h-5" />
+          <CheckCircle2 className="absolute top-4 right-4 text-blue-500 w-6 h-6" />
         )}
-        <span className="text-5xl">🏊</span>
-        <h3 className="text-xl font-bold font-display">Natation</h3>
+        <span className="text-7xl">🏊</span>
+        <h3 className="text-2xl font-bold font-display">Natation</h3>
       </button>
     </div>
   );

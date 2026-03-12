@@ -97,11 +97,11 @@ export const swimmingExercises: Exercise[] = [
     sport: "swimming"
   },
 
-  // Exercice Principal (Vitesse)
+  // Courses (Race-specific sets)
   {
-    id: "s_vit_1",
-    title: "Sprints courts avec résistance",
-    category: "Exercice principal",
+    id: "s_course_1",
+    title: "Séries de Courses Courtes (Sprint 25m)",
+    category: "Courses",
     players_min: 1,
     players_max: 15,
     equipment: ["Élastique résistance", "Palmes"],
@@ -109,8 +109,53 @@ export const swimmingExercises: Exercise[] = [
     intensity: "Haute",
     objectives: ["Vitesse", "Coordination"],
     duration: 20,
-    instructions: "8x25m Sprint avec élastique de résistance et palmes. 1 minute de repos actif (nage très souple) entre chaque sprint.",
-    details: "Développer la puissance explosive. Le mouvement doit rester parfait malgré la résistance.",
+    instructions: "8x25m Sprint avec départ plongé chronométré. Récupération 2 minutes entre chaque course. Objectif : maintenir le temps cible sur toutes les répétitions.",
+    details: "Développer la puissance explosive et le geste de course. Chronométrer chaque répétition.",
+    sport: "swimming"
+  },
+  {
+    id: "s_course_2",
+    title: "Courses sur distance de compétition (100m)",
+    category: "Courses",
+    players_min: 1,
+    players_max: 20,
+    equipment: [],
+    poolType: ["Piscine 25m", "Piscine 50m"],
+    intensity: "Haute",
+    objectives: ["Endurance", "Vitesse", "Efficacité"],
+    duration: 25,
+    instructions: "4x100m Nage libre à allure de compétition. Départ plongé. Récupération 3 minutes. Viser le même temps sur les 4 séries. Analyse de la répartition des 25m.",
+    details: "Travailler la gestion de course : 1er 25m contrôlé, 2ème 25m accélération, 50m retour au maximum.",
+    sport: "swimming"
+  },
+  {
+    id: "s_course_3",
+    title: "Descente et montée de chrono (50m)",
+    category: "Courses",
+    players_min: 1,
+    players_max: 12,
+    equipment: [],
+    poolType: ["Piscine 25m", "Piscine 50m"],
+    intensity: "Haute",
+    objectives: ["Vitesse", "Endurance"],
+    duration: 30,
+    instructions: "Série pyramidale : 6x50m. Répartition : 50m allure lente → allure course. Chaque 50m doit être plus rapide que le précédent de 1 à 2 secondes. Récup 1min30 entre chaque.",
+    details: "Excellent pour travailler la progressivité et la relâche à haute vitesse.",
+    sport: "swimming"
+  },
+  {
+    id: "s_course_4",
+    title: "Relais de courses par équipes",
+    category: "Courses",
+    players_min: 4,
+    players_max: 24,
+    equipment: [],
+    poolType: ["Piscine 25m", "Piscine 50m"],
+    intensity: "Haute",
+    objectives: ["Vitesse", "Coordination", "Transition"],
+    duration: 20,
+    instructions: "Relais 4x50m ou 4x100m. Equipes de 4 nageurs. Travailler les départs relais (toucher du mur), les orientations de bloc et l'énergie de groupe.",
+    details: "Privilégier l'émulation compétitive tout en travaillant la technique de passage de relais.",
     sport: "swimming"
   },
 

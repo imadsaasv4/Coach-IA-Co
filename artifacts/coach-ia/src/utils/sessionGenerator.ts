@@ -68,7 +68,7 @@ export function generateSession(params: SessionParams): Session {
       { name: "Technique", pct: 0.25 },
       { name: "Tactique", pct: 0.20 },
       { name: "Physique", pct: 0.0 }, // Only add if needed
-      { name: "Jeu", pct: 0.30 },
+      { name: "Match", pct: 0.30 },
       { name: "Retour au calme", pct: 0.10 }
     ];
     
@@ -76,15 +76,15 @@ export function generateSession(params: SessionParams): Session {
     if (params.objectives.includes("Endurance") || params.objectives.includes("Vitesse")) {
       blockStructure.find(b => b.name === "Physique")!.pct = 0.20;
       blockStructure.find(b => b.name === "Technique")!.pct -= 0.10;
-      blockStructure.find(b => b.name === "Jeu")!.pct -= 0.10;
+      blockStructure.find(b => b.name === "Match")!.pct -= 0.10;
     }
   } else {
     // Default swimming block structure percentages
     blockStructure = [
       { name: "Échauffement", pct: 0.15 },
-      { name: "Technique", pct: 0.20 },
-      { name: "Physique", pct: 0.35 },
-      { name: "Exercice principal", pct: 0.20 },
+      { name: "Technique", pct: 0.15 },
+      { name: "Physique", pct: 0.25 },
+      { name: "Courses", pct: 0.35 },
       { name: "Retour au calme", pct: 0.10 }
     ];
   }
