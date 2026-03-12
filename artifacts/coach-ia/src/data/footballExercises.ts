@@ -1,0 +1,226 @@
+import { Exercise } from "./types";
+
+export const footballExercises: Exercise[] = [
+  // Échauffement (Warm-up)
+  {
+    id: "f_ech_1",
+    title: "Taureau classique (Rondo)",
+    category: "Échauffement",
+    players_min: 4,
+    players_max: 8,
+    equipment: ["Ballons", "Coupelles"],
+    field: ["Terrain complet", "Demi terrain", "City stade", "Gymnase"],
+    intensity: "Faible",
+    objectives: ["Passes", "Technique", "Transition"],
+    duration: 10,
+    instructions: "Les joueurs forment un cercle. 1 ou 2 défenseurs au centre. Conserver le ballon à 1 ou 2 touches de balle. Si un défenseur touche le ballon, il échange sa place avec le passeur.",
+    details: "Insister sur la qualité des passes appuyées et l'orientation du corps avant la réception.",
+    sport: "football",
+    level: ["Beginner", "Intermediate", "Advanced", "Elite"]
+  },
+  {
+    id: "f_ech_2",
+    title: "Passe et suit dynamique",
+    category: "Échauffement",
+    players_min: 6,
+    players_max: 20,
+    equipment: ["Ballons", "Plots"],
+    field: ["Terrain complet", "Demi terrain", "Gymnase"],
+    intensity: "Moyenne",
+    objectives: ["Passes", "Vitesse", "Technique"],
+    duration: 12,
+    instructions: "Deux colonnes face à face. Le joueur A fait une passe au joueur B et sprinte derrière la colonne B. B contrôle et passe au joueur suivant de la colonne A, etc.",
+    details: "Variante : Passe en l'air, remise de la tête ou de la poitrine.",
+    sport: "football"
+  },
+  {
+    id: "f_ech_3",
+    title: "Maintien de balle avec jokers",
+    category: "Échauffement",
+    players_min: 8,
+    players_max: 16,
+    equipment: ["Ballons", "Chasubles"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Moyenne",
+    objectives: ["Passes", "Tactique", "Vitesse"],
+    duration: 15,
+    instructions: "2 équipes de 4 + 2 jokers qui jouent toujours avec l'équipe en possession. Faire 10 passes consécutives pour marquer un point.",
+    details: "Limiter les touches de balle pour augmenter le rythme.",
+    sport: "football"
+  },
+
+  // Technique
+  {
+    id: "f_tech_1",
+    title: "Atelier finition 1v1 + Gardien",
+    category: "Technique",
+    players_min: 4,
+    players_max: 12,
+    equipment: ["Ballons", "Buts"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Haute",
+    objectives: ["Finition", "Duel", "Technique"],
+    duration: 15,
+    instructions: "L'attaquant reçoit le ballon dos au but, le défenseur le presse. L'attaquant doit se retourner et finir l'action en moins de 5 secondes.",
+    details: "Travailler la feinte de corps à la réception. Le défenseur est semi-actif au début, puis actif à 100%.",
+    sport: "football"
+  },
+  {
+    id: "f_tech_2",
+    title: "Circuit technique Passes courtes/longues",
+    category: "Technique",
+    players_min: 6,
+    players_max: 20,
+    equipment: ["Ballons", "Coupelles", "Mannequin coup franc"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Moyenne",
+    objectives: ["Passes", "Technique"],
+    duration: 20,
+    instructions: "Circuit en triangle ou losange. Passe courte, remise 1 touche, passe longue en diagonale. Suivre son ballon.",
+    details: "Concentration sur la tension de la passe longue (tendue, pas de cloche).",
+    sport: "football"
+  },
+  {
+    id: "f_tech_3",
+    title: "Conduite de balle et dribbles",
+    category: "Technique",
+    players_min: 2,
+    players_max: 20,
+    equipment: ["Ballons", "Plots"],
+    field: ["Terrain complet", "Demi terrain", "City stade", "Gymnase"],
+    intensity: "Moyenne",
+    objectives: ["Technique", "Duel"],
+    duration: 15,
+    instructions: "Slalom entre les plots, suivi d'une feinte face à un piquet/mannequin et accélération sur 5 mètres.",
+    details: "Garder le ballon proche du pied, lever la tête après la feinte.",
+    sport: "football"
+  },
+
+  // Physique
+  {
+    id: "f_phys_1",
+    title: "Intermittent 15/15 avec ballon",
+    category: "Physique",
+    players_min: 2,
+    players_max: 30,
+    equipment: ["Ballons", "Plots"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Haute",
+    objectives: ["Endurance", "Vitesse"],
+    duration: 15,
+    instructions: "15 secondes de conduite de balle à haute intensité / 15 secondes de jonglage ou passe très souple de récupération. Répéter pendant 6 minutes. 2 blocs.",
+    details: "Le joueur doit parcourir une distance minimale pendant les 15 sec d'effort.",
+    sport: "football"
+  },
+  {
+    id: "f_phys_2",
+    title: "Sprints avec parachute et duel",
+    category: "Physique",
+    players_min: 4,
+    players_max: 20,
+    equipment: ["Ballons", "Parachute vitesse", "Buts"],
+    field: ["Terrain complet"],
+    intensity: "Haute",
+    objectives: ["Vitesse", "Finition", "Duel"],
+    duration: 12,
+    instructions: "Un joueur avec parachute sprinte sur 15m. Arrivé à la ligne, l'entraîneur lâche un ballon. Un défenseur part avec 2 secondes de retard pour le duel.",
+    details: "Excellente transition entre l'effort physique pur et la lucidité technique.",
+    sport: "football"
+  },
+
+  // Tactique
+  {
+    id: "f_tact_1",
+    title: "Transition Attaque/Défense (3v2 vers 2v3)",
+    category: "Tactique",
+    players_min: 8,
+    players_max: 16,
+    equipment: ["Ballons", "Chasubles", "Buts"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Haute",
+    objectives: ["Tactique", "Transition", "Duel"],
+    duration: 20,
+    instructions: "Attaque placée en 3 contre 2. Dès la perte de balle ou but, les 2 défenseurs relancent immédiatement vers 3 nouveaux de leur équipe pour attaquer de l'autre côté.",
+    details: "Travailler la réaction à la perte de balle (contre-pressing immédiat).",
+    sport: "football"
+  },
+  {
+    id: "f_tact_2",
+    title: "Bloc équipe et coulissement",
+    category: "Tactique",
+    players_min: 10,
+    players_max: 22,
+    equipment: ["Ballons", "Coupelles", "Chasubles"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Moyenne",
+    objectives: ["Tactique"],
+    duration: 20,
+    instructions: "Opposition attaque/défense sur une moitié de terrain. La défense (ligne de 4 et milieux) doit se déplacer ensemble selon la position du ballon. Pas de tacles, juste bloquer les lignes de passes.",
+    details: "Communication essentielle de la part du gardien et des défenseurs centraux.",
+    sport: "football"
+  },
+
+  // Jeu
+  {
+    id: "f_jeu_1",
+    title: "Jeu réduit 5v5 haute intensité",
+    category: "Jeu",
+    players_min: 10,
+    players_max: 14,
+    equipment: ["Ballons", "Chasubles", "Buts"],
+    field: ["Demi terrain", "City stade"],
+    intensity: "Haute",
+    objectives: ["Finition", "Transition", "Tactique", "Passes"],
+    duration: 20,
+    instructions: "Match sur petit terrain avec gardiens. 3 touches de balle maximum par joueur. Dès qu'un ballon sort, l'entraîneur en remet un nouveau immédiatement.",
+    details: "Garder un rythme cardiaque élevé. Changer les équipes toutes les 4 minutes.",
+    sport: "football"
+  },
+  {
+    id: "f_jeu_2",
+    title: "Match à thème : Buts de la tête comptent double",
+    category: "Jeu",
+    players_min: 14,
+    players_max: 22,
+    equipment: ["Ballons", "Chasubles", "Buts"],
+    field: ["Terrain complet", "Demi terrain"],
+    intensity: "Moyenne",
+    objectives: ["Finition", "Tactique", "Passes"],
+    duration: 25,
+    instructions: "Match normal à 7v7 ou 11v11. Incite le jeu sur les couloirs et les centres.",
+    details: "L'équipe défendante doit travailler sur le pressing des ailiers pour empêcher les centres.",
+    sport: "football"
+  },
+
+  // Retour au calme
+  {
+    id: "f_rec_1",
+    title: "Foot-Golf de précision",
+    category: "Retour au calme",
+    players_min: 2,
+    players_max: 30,
+    equipment: ["Ballons", "Cibles de tir", "Coupelles"],
+    field: ["Terrain complet", "Demi terrain", "City stade", "Gymnase"],
+    intensity: "Faible",
+    objectives: ["Technique", "Passes"],
+    duration: 10,
+    instructions: "Toucher des cibles ou faire entrer le ballon dans un cerceau en un minimum de frappes depuis le milieu de terrain.",
+    details: "Détente mentale et relâchement musculaire.",
+    sport: "football"
+  },
+  {
+    id: "f_rec_2",
+    title: "Étirements et debriefing",
+    category: "Retour au calme",
+    players_min: 1,
+    players_max: 50,
+    equipment: [],
+    field: ["Terrain complet", "Demi terrain", "City stade", "Gymnase"],
+    intensity: "Faible",
+    objectives: [],
+    duration: 10,
+    instructions: "Marche lente autour du terrain, suivie d'étirements collectifs en cercle menés par le capitaine. L'entraîneur fait le bilan de la séance.",
+    details: "Insister sur la respiration profonde.",
+    sport: "football"
+  }
+];

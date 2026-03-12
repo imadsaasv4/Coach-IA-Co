@@ -1,0 +1,845 @@
+Create a modern SaaS web application called Coach IA.
+
+Coach IA is an AI-powered training session generator for football coaches and swimming coaches.
+
+IMPORTANT RULE:
+
+The application must NOT generate random exercises using AI.
+
+Instead it must use:
+
+• a structured exercise database  
+• a logical filtering engine  
+
+The AI must only organize the training session from compatible exercises.
+
+---
+
+GLOBAL STACK
+
+Use:
+
+React  
+TypeScript  
+TailwindCSS  
+Framer Motion  
+
+Architecture:
+
+/components  
+/pages  
+/data  
+/utils  
+/hooks  
+
+---
+
+HEADER
+
+Top navigation bar.
+
+Left side:
+
+Logo  
+Text: Coach IA
+
+Right side:
+
+Hamburger menu (3 lines)
+
+Menu options:
+
+Accueil  
+Créer séance  
+Favoris  
+Premium  
+Générer  
+
+Add a toggle:
+
+Dark Mode / Light Mode
+
+---
+
+LANDING PAGE DESIGN
+
+Use a modern dark hero design similar to a SaaS landing page.
+
+Hero text centered.
+
+Title:
+
+Créez des séances  
+Pro en 30 secondes
+
+Subtitle:
+
+L'intelligence artificielle au service des coachs sportifs.  
+Générez des entraînements personnalisés adaptés à votre équipe, votre matériel et vos objectifs.
+
+Buttons:
+
+Commencer ma séance  
+Découvrir plus
+
+Footer bottom text:
+
+By Imad
+
+---
+
+GENERATION FLOW
+
+When user clicks "Commencer ma séance"
+
+Open a 10-step questionnaire.
+
+Show a progress bar at top.
+
+Add a Back button.
+
+---
+
+QUESTION 1
+
+Choose sport
+
+Options:
+
+⚽ Football  
+🏊 Natation
+
+Football theme = green  
+Swimming theme = blue
+
+---
+
+IF SPORT = FOOTBALL
+
+Show football questions.
+
+---
+
+AGE CATEGORY
+
+U6-U8(découverte)
+U9-U10(initiation)
+U11-U12(perfectionnement)
+U15-U16(formation)
+U17-U18(competition)
+Senior (adultes)
+---
+
+NUMBER OF PLAYERS
+
+Slider:
+
+1 → 50 players
+1-10-20-30……50
+---
+
+SESSION DURATION
+
+30 minutes  
+1 hour  
+1h30  
+2 hours
+
+---
+
+SESSION OBJECTIVES
+
+(Plusieurs choix)
+
+⚡ Vitesse  
+🎯 Finition  
+🎮 Technique  
+🧠 Tactique  
+📈 Endurance  
+🔁 Passes  
+⚔️ Duel  
+🔄 Transition
+
+---
+
+PLAYER LEVEL
+
+Beginner  
+Intermediate  
+Advanced  
+Elite  
+
+Extra levels:
+
+R1  
+R2  
+R3  
+N1  
+N2  
+N3  
+D1  
+D2  
+D3  
+College  
+Lycée
+
+---
+
+AVAILABLE EQUIPMENT
+(Plusieurs choix)
+⚽ Ballons  
+🔺 Plots  
+📍 Coupelles  
+🦺 Chasubles  
+🥅 Buts  
+🧱 Mur de rebond  
+🎯 Cibles de tir  
+🏃 Parachute vitesse  
+🪢 Corde à sauter  
+🧍 Mannequin coup franc
+
+---
+
+INFRASTRUCTURE
+
+Terrain complet  
+Demi terrain  
+City stade  
+Gymnase 
+
+---
+
+INTENSITY
+
+Faible (green)  
+Moyenne (yellow)  
+Haute (red)
+
+---
+
+SESSION CONTEXT
+
+Avant match  
+Après match  
+Préparation physique  
+Récupération  
+Entraînement standard
+
+---
+
+IF SPORT = SWIMMING
+
+Adapt questions.
+
+---
+
+SWIM LEVEL
+
+Beginner  
+Intermediate  
+Advanced  
+Competitive
+
+---
+
+SWIM OBJECTIVES
+(Plusieurs choix)
+🏊 Technique  
+💨 Vitesse  
+🫁 Endurance  
+⚙️ Coordination  
+🌊 Efficacité
+
+---
+
+POOL TYPE
+
+Piscine 25m  
+Piscine 50m  
+Piscine 100m
+
+---
+
+SWIM EQUIPMENT
+
+🏊 Pull buoy  
+🦶 Planche  
+🦈 Palmes  
+🧤 Plaquettes  
+🪢 Élastique résistance  
+🎯 Tempo trainer
+
+---
+
+SESSION BLOCK ORGANIZER
+
+Allow user to reorder session blocks.
+
+Blocks:
+
+Échauffement  
+Technique  
+Physique  
+Exercice principal  
+Jeu  
+Retour au calme
+
+User can:
+
+Drag blocks  
+Hide blocks (eye icon)
+
+---
+
+PAYWALL PAGE
+
+Title:
+
+Votre séance est prête
+
+Text:
+
+Coach IA a analysé vos paramètres et créé une séance personnalisée.
+
+Button:
+
+Débloquer la séance
+
+---
+
+CORE SYSTEM (VERY IMPORTANT)
+
+Create a logical filtering engine.
+
+AI must NOT invent exercises.
+
+Use exercise databases.
+
+---
+
+CREATE DATABASE FILES
+
+data/footballExercises.ts
+
+Include 150 structured football exercises.
+
+Each exercise must contain:
+
+title  
+category  
+players_min  
+players_max  
+equipment  
+field  
+intensity  
+objectives  
+duration  
+instructions  
+details
+
+---
+
+Create:
+
+data/swimmingExercises.ts
+
+Include 100 swimming drills (educatifs).
+
+Categories:
+
+Freestyle drills  
+Breaststroke drills  
+Backstroke drills  
+Butterfly drills  
+Kick drills  
+Endurance sets  
+Speed sets
+
+---
+
+FILTER ENGINE
+
+Use logical filtering.
+
+Example:
+
+exercises.filter(ex =>
+players >= ex.players_min &&
+players <= ex.players_max &&
+field_selected matches ex.field &&
+intensity matches ex.intensity &&
+objectives match ex.objectives &&
+equipment_available includes ex.equipment
+)
+
+Only compatible exercises can be selected.
+
+---
+
+SESSION GENERATOR
+
+Football session structure:
+
+1 warm up  
+2 technical drills  
+1 physical drill  
+1 tactical drill  
+1 small sided game  
+1 cooldown
+
+Swimming session structure:
+
+Warm up  
+Technique drills  
+Main set  
+Speed set  
+Cooldown
+
+---
+
+ANTI REPETITION
+
+Prevent the same exercise from appearing twice in the same session.
+
+---
+
+SESSION DISPLAY
+
+Show session parameters:
+
+Age group  
+Players  
+Duration  
+Objectives
+
+Each exercise card displays:
+
+Exercise title  
+Duration  
+Equipment  
+Players required
+
+Add button:
+
+Voir plus
+
+When clicked show:
+
+Full explanation.
+
+---
+
+EXTRA FEATURES
+
+Favorites  
+Save session  
+Export PDF  
+Share session
+
+---
+
+FEEDBACK SYSTEM
+
+Add section at bottom.
+
+Question:
+
+Utiliseriez-vous Coach IA pour préparer vos entraînements ?
+
+Options:
+
+Oui  
+Peut-être  
+Non
+
+Add text message box.
+
+Send feedback email to:
+
+ELKHARTALI.BRO25@gmail.com
+
+---
+
+FINAL RULE
+
+Coach IA must generate realistic training sessions adapted to:
+
+players  
+equipment  
+field  
+objectives  
+intensity  
+session context
+
+The generator must select exercises from the database using logical filtering instead of random generation
+
+export type Exercise = {
+  title: string
+  category: string
+  players_min: number
+  players_max: number
+  equipment: string[]
+  field: string[]
+  intensity: "low" | "medium" | "high"
+  objectives: string[]
+  duration: number
+  instructions: string
+  details: string
+}
+
+export const footballExercises = [
+
+{
+title: "Rondo 4v1",
+category: "conservation",
+players_min: 5,
+players_max: 6,
+equipment: ["ball", "cones"],
+field: ["half", "full"],
+intensity: "medium",
+objectives: ["passing","decision"],
+duration: 10,
+instructions: "4 joueurs conservent le ballon contre 1 défenseur.",
+details: "Les joueurs se placent en carré. Objectif : conserver la balle avec des passes rapides en 1 ou 2 touches."
+},
+
+{
+title: "Conduite de balle slalom",
+category: "technique",
+players_min: 4,
+players_max: 20,
+equipment: ["ball","cones"],
+field: ["half","full"],
+intensity: "low",
+objectives: ["ball control"],
+duration: 8,
+instructions: "Les joueurs dribblent entre les plots.",
+details: "Placer des plots en ligne. Les joueurs conduisent le ballon en slalom puis reviennent."
+},
+
+{
+title: "Sprint + frappe",
+category: "finishing",
+players_min: 4,
+players_max: 12,
+equipment: ["ball","goal","cones"],
+field: ["half","full"],
+intensity: "high",
+objectives: ["speed","finishing"],
+duration: 12,
+instructions: "Sprint puis frappe au but.",
+details: "Le joueur sprint vers un ballon placé à 20m du but puis frappe rapidement."
+},
+
+{
+title: "1v1 duel offensif",
+category: "duel",
+players_min: 2,
+players_max: 10,
+equipment: ["ball","goal"],
+field: ["half","full"],
+intensity: "high",
+objectives: ["dribbling","finishing"],
+duration: 10,
+instructions: "1 attaquant contre 1 défenseur.",
+details: "L’attaquant tente de marquer tandis que le défenseur doit récupérer le ballon."
+},
+
+{
+title: "Jeu de position 6v3",
+category: "possession",
+players_min: 9,
+players_max: 12,
+equipment: ["ball","cones"],
+field: ["half","full"],
+intensity: "medium",
+objectives: ["passing","vision"],
+duration: 12,
+instructions: "6 joueurs gardent la possession contre 3.",
+details: "Terrain réduit. Objectif : faire circuler rapidement le ballon."
+},
+
+{
+title: "Relance gardien",
+category: "build up",
+players_min: 6,
+players_max: 14,
+equipment: ["ball","goal","cones"],
+field: ["half","full"],
+intensity: "medium",
+objectives: ["build up","passing"],
+duration: 12,
+instructions: "Travail de sortie de balle depuis le gardien.",
+details: "Les défenseurs doivent sortir proprement le ballon sous pression."
+},
+
+{
+title: "Match 5v5",
+category: "game",
+players_min: 10,
+players_max: 14,
+equipment: ["ball","goals","bibs"],
+field: ["half","full"],
+intensity: "high",
+objectives: ["tactics","teamplay"],
+duration: 20,
+instructions: "Petit match à effectif réduit.",
+details: "Favorise la prise de décision rapide et les transitions."
+},
+
+{
+title: "Jeu de transition 4v4",
+category: "transition",
+players_min: 8,
+players_max: 12,
+equipment: ["ball","goals"],
+field: ["half"],
+intensity: "high",
+objectives: ["transition","finishing"],
+duration: 12,
+instructions: "Après récupération, attaquer vite.",
+details: "L’équipe qui récupère doit attaquer immédiatement."
+},
+
+{
+title: "Passes en triangle",
+category: "passing",
+players_min: 3,
+players_max: 12,
+equipment: ["ball","cones"],
+field: ["half","full"],
+intensity: "low",
+objectives: ["passing","control"],
+duration: 8,
+instructions: "Passe et déplacement.",
+details: "Les joueurs forment des triangles et suivent leur passe."
+},
+
+{
+title: "Échauffement dynamique avec ballon",
+category: "warmup",
+players_min: 6,
+players_max: 30,
+equipment: ["ball"],
+field: ["half","full"],
+intensity: "low",
+objectives: ["warmup"],
+duration: 10,
+instructions: "Échauffement technique avec ballon.",
+details: "Courses légères, passes, contrôles et mobilité."
+}
+
+]
+Pour la natation:
+
+export type SwimExercise = {
+  title: string
+  category: string
+  level: string[]
+  equipment: string[]
+  pool: string[]
+  intensity: "low" | "medium" | "high"
+  objective: string[]
+  distance: string
+  instructions: string
+  details: string
+}
+
+export const swimmingExercises = [
+
+{
+title: "Catch-up crawl",
+category: "freestyle technique",
+level: ["beginner","intermediate","advanced"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "low",
+objective: ["technique","coordination"],
+distance: "4x50m",
+instructions: "Un bras reste devant pendant que l’autre nage.",
+details: "Permet d'améliorer la coordination et l’allongement du mouvement en crawl."
+},
+
+{
+title: "Battements avec planche",
+category: "kick",
+level: ["beginner","intermediate"],
+equipment: ["kickboard"],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["kick","endurance"],
+distance: "6x25m",
+instructions: "Battements de jambes avec planche devant.",
+details: "Travail de la propulsion des jambes et du gainage."
+},
+
+{
+title: "Crawl un bras",
+category: "freestyle technique",
+level: ["intermediate","advanced"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["technique"],
+distance: "4x50m",
+instructions: "Nager crawl avec un seul bras actif.",
+details: "Améliore la sensation d’appui et la rotation du corps."
+},
+
+{
+title: "Dos battements bras le long du corps",
+category: "backstroke",
+level: ["beginner","intermediate"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "low",
+objective: ["kick","balance"],
+distance: "4x25m",
+instructions: "Battements sur le dos, bras le long du corps.",
+details: "Travail de la position horizontale et de l’équilibre."
+},
+
+{
+title: "Brasse éducatif glisse",
+category: "breaststroke",
+level: ["beginner","intermediate"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "low",
+objective: ["technique"],
+distance: "4x50m",
+instructions: "Accent sur la phase de glisse.",
+details: "Permet d'améliorer l’efficacité du mouvement en brasse."
+},
+
+{
+title: "Battements avec palmes",
+category: "kick",
+level: ["intermediate","advanced"],
+equipment: ["fins"],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["kick","speed"],
+distance: "6x25m",
+instructions: "Battements rapides avec palmes.",
+details: "Développe la puissance et la fréquence des battements."
+},
+
+{
+title: "Pull buoy crawl",
+category: "freestyle",
+level: ["intermediate","advanced"],
+equipment: ["pull buoy"],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["arms","technique"],
+distance: "4x100m",
+instructions: "Nager crawl avec pull buoy entre les jambes.",
+details: "Permet de se concentrer sur le travail des bras."
+},
+
+{
+title: "Sprint crawl",
+category: "speed",
+level: ["advanced","competitive"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "high",
+objective: ["speed"],
+distance: "8x25m",
+instructions: "Sprint maximum sur 25m.",
+details: "Travail de la vitesse pure et de la puissance."
+},
+
+{
+title: "Respiration bilatérale crawl",
+category: "freestyle technique",
+level: ["intermediate"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "low",
+objective: ["breathing","technique"],
+distance: "4x50m",
+instructions: "Respirer tous les 3 mouvements.",
+details: "Améliore la symétrie et l’équilibre en crawl."
+},
+
+{
+title: "Ondulation papillon avec planche",
+category: "butterfly",
+level: ["intermediate","advanced"],
+equipment: ["kickboard"],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["dolphin kick"],
+distance: "4x25m",
+instructions: "Ondulation avec planche devant.",
+details: "Travail du mouvement ondulatoire du papillon."
+},
+
+{
+title: "Crawl éducatif poings fermés",
+category: "freestyle technique",
+level: ["intermediate","advanced"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["water feel"],
+distance: "4x50m",
+instructions: "Nager crawl avec les poings fermés.",
+details: "Permet de ressentir l’appui de l’avant-bras."
+},
+
+{
+title: "Endurance crawl",
+category: "endurance",
+level: ["intermediate","advanced"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["endurance"],
+distance: "400m",
+instructions: "Nager crawl à allure constante.",
+details: "Travail d’endurance aérobie."
+},
+
+{
+title: "Dos éducatif rotation",
+category: "backstroke",
+level: ["intermediate"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "low",
+objective: ["technique"],
+distance: "4x50m",
+instructions: "Accent sur la rotation des épaules.",
+details: "Améliore l’efficacité du mouvement en dos."
+},
+
+{
+title: "Crawl jambes seules",
+category: "kick",
+level: ["beginner","intermediate"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "medium",
+objective: ["kick"],
+distance: "6x25m",
+instructions: "Battements jambes seules bras devant.",
+details: "Travail de la propulsion des jambes."
+},
+
+{
+title: "Retour au calme nage libre",
+category: "cooldown",
+level: ["all"],
+equipment: [],
+pool: ["25m","50m"],
+intensity: "low",
+objective: ["recovery"],
+distance: "200m",
+instructions: "Nager à rythme très léger.",
+details: "Permet de faire redescendre l’intensité après la séance."
+}
+
+]

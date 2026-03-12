@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "Animations for wizard transitions and page interactions"
+  "@hello-pangea/dnd": "Drag and drop functionality for session block reordering"
+  "zustand": "Client-side state management for session parameters and favorites"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+  "lucide-react": "Beautiful consistent iconography"
+  "canvas-confetti": "Celebration effect on session unlock"
+  "@types/canvas-confetti": "Types for canvas-confetti"
+
+images:
+  - path: "artifacts/coach-ia/public/images/abstract-green.png"
+    description: "Dark minimalist abstract geometric background with subtle deep glowing neon green accents, sophisticated and professional"
+    aspect_ratio: "16:9"
+  - path: "artifacts/coach-ia/public/images/abstract-blue.png"
+    description: "Dark minimalist abstract geometric background with subtle deep glowing neon blue accents, fluid liquid shapes"
+    aspect_ratio: "16:9"
+
+notes:
+  - Application is entirely client-side, using Zustand for state and localStorage for persistence
+  - PDF Export relies on native browser print functionality with dedicated @media print CSS for the highest quality text resolution
