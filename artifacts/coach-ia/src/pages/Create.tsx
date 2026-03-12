@@ -96,28 +96,36 @@ export default function Create() {
   // --- Step Renderers --- //
 
   const renderStep1 = () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-2 gap-4 max-w-2xl mx-auto w-full">
       <button
         className={cn(
-          "relative h-64 rounded-3xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all duration-200 hover:shadow-xl",
-          currentParams.sport === "football" ? "border-primary bg-primary/15 scale-[1.04] ring-2 ring-primary shadow-lg shadow-primary/30" : "border-border bg-card hover:border-primary/50"
+          "relative h-48 rounded-2xl border-2 p-6 flex flex-col items-center justify-center gap-3 transition-all duration-200 hover:shadow-xl hover:scale-[1.02]",
+          currentParams.sport === "football"
+            ? "border-primary bg-primary/15 scale-[1.05] ring-2 ring-primary shadow-lg shadow-primary/40"
+            : "border-border bg-card hover:border-primary/50"
         )}
         onClick={() => { updateParams({ sport: "football" }); nextStep(); }}
       >
-        {currentParams.sport === "football" && <CheckCircle2 className="absolute top-4 right-4 text-primary w-6 h-6" />}
-        <Activity className={cn("w-16 h-16", currentParams.sport === "football" ? "text-primary" : "text-muted-foreground")} />
-        <h3 className="text-2xl font-bold font-display">Football</h3>
+        {currentParams.sport === "football" && (
+          <CheckCircle2 className="absolute top-3 right-3 text-primary w-5 h-5" />
+        )}
+        <span className="text-5xl">⚽</span>
+        <h3 className="text-xl font-bold font-display">Football</h3>
       </button>
       <button
         className={cn(
-          "relative h-64 rounded-3xl border-2 p-8 flex flex-col items-center justify-center gap-4 transition-all duration-200 hover:shadow-xl",
-          currentParams.sport === "swimming" ? "border-blue-500 bg-blue-500/15 scale-[1.04] ring-2 ring-blue-500 shadow-lg shadow-blue-500/30" : "border-border bg-card hover:border-blue-500/50"
+          "relative h-48 rounded-2xl border-2 p-6 flex flex-col items-center justify-center gap-3 transition-all duration-200 hover:shadow-xl hover:scale-[1.02]",
+          currentParams.sport === "swimming"
+            ? "border-blue-500 bg-blue-500/15 scale-[1.05] ring-2 ring-blue-500 shadow-lg shadow-blue-500/40"
+            : "border-border bg-card hover:border-blue-500/50"
         )}
         onClick={() => { updateParams({ sport: "swimming" }); nextStep(); }}
       >
-        {currentParams.sport === "swimming" && <CheckCircle2 className="absolute top-4 right-4 text-blue-500 w-6 h-6" />}
-        <Waves className={cn("w-16 h-16", currentParams.sport === "swimming" ? "text-blue-500" : "text-muted-foreground")} />
-        <h3 className="text-2xl font-bold font-display">Natation</h3>
+        {currentParams.sport === "swimming" && (
+          <CheckCircle2 className="absolute top-3 right-3 text-blue-500 w-5 h-5" />
+        )}
+        <span className="text-5xl">🏊</span>
+        <h3 className="text-xl font-bold font-display">Natation</h3>
       </button>
     </div>
   );
@@ -468,7 +476,7 @@ export default function Create() {
           </div>
           <div className="h-2 bg-muted rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-green-600 to-primary transition-all duration-500 ease-out rounded-full"
+              className="h-full bg-gradient-to-r from-green-600 to-primary transition-all duration-500 ease-out rounded-full shadow-[0_0_8px_rgba(34,197,94,0.6)]"
               style={{ width: `${(step / maxSteps) * 100}%` }}
             />
           </div>
@@ -507,7 +515,7 @@ export default function Create() {
               size="lg" 
               onClick={nextStep}
               disabled={!isStepValid()}
-              className="rounded-xl px-8 font-semibold shadow-lg hover:shadow-primary/20"
+              className="rounded-xl px-8 font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-0.5 transition-all duration-200 disabled:shadow-none"
             >
               {step === maxSteps ? (
                 <>Générer la séance <Check className="w-5 h-5 ml-2" /></>

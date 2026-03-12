@@ -192,26 +192,35 @@ export default function SessionDisplay() {
             
             <div className="flex justify-center gap-4 mb-6">
               <Button 
-                variant={feedback === "yes" ? "default" : "outline"} 
-                className="w-32 rounded-xl"
+                className={cn(
+                  "w-32 rounded-xl font-semibold transition-all duration-200 hover:-translate-y-0.5",
+                  feedback === "yes"
+                    ? "bg-green-500 hover:bg-green-600 text-white shadow-lg shadow-green-500/40"
+                    : "bg-green-500/10 border border-green-500/40 text-green-500 hover:bg-green-500 hover:text-white hover:shadow-lg hover:shadow-green-500/30"
+                )}
                 onClick={() => setFeedback("yes")}
               >
-                <ThumbsUp className="w-5 h-5 mr-2" /> Oui
+                <ThumbsUp className="w-4 h-4 mr-2" /> Oui
               </Button>
               <Button 
-                variant={feedback === "no" ? "default" : "outline"} 
-                className="w-32 rounded-xl"
+                className={cn(
+                  "w-32 rounded-xl font-semibold transition-all duration-200 hover:-translate-y-0.5",
+                  feedback === "no"
+                    ? "bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/40"
+                    : "bg-red-500/10 border border-red-500/40 text-red-500 hover:bg-red-500 hover:text-white hover:shadow-lg hover:shadow-red-500/30"
+                )}
                 onClick={() => setFeedback("no")}
               >
-                <ThumbsDown className="w-5 h-5 mr-2" /> Non
+                <ThumbsDown className="w-4 h-4 mr-2" /> Non
               </Button>
             </div>
             
             {feedback && (
               <div className="max-w-md mx-auto animate-in fade-in slide-in-from-bottom-4">
+                <label className="block text-left text-sm font-semibold mb-2 text-muted-foreground uppercase tracking-wider">Suggestions pour améliorer l'outil</label>
                 <textarea 
-                  className="w-full bg-background border border-border rounded-xl p-4 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-primary/50"
-                  placeholder="Avez-vous des suggestions ou des remarques ?"
+                  className="w-full bg-background border border-border rounded-xl p-4 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                  placeholder="Décrivez vos suggestions ici..."
                   rows={3}
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}

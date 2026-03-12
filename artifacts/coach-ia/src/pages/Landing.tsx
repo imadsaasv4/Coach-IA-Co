@@ -9,7 +9,7 @@ export default function Landing() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden bg-gradient-to-br from-[#0a1628] via-background to-[#0a1f12]">
+    <div className="min-h-screen flex flex-col relative overflow-hidden" style={{ background: "linear-gradient(135deg, #0a1628 0%, #0d1f12 50%, #0a1628 100%)", backgroundSize: "400% 400%", animation: "gradientShift 12s ease infinite" }}>
       {/* Background decorations */}
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[40%] h-[60%] bg-accent/20 blur-[120px] rounded-full pointer-events-none" />

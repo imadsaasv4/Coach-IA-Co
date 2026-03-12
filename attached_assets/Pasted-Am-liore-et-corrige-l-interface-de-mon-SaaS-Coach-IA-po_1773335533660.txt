@@ -1,0 +1,137 @@
+Améliore et corrige l'interface de mon SaaS "Coach IA" pour rendre l'expérience plus moderne, dynamique et professionnelle.
+
+OBJECTIF :
+Créer une interface fluide, moderne, dynamique et optimisée mobile pour les coachs sportifs.
+
+------------------------------------------------
+
+1. BARRE DE NAVIGATION
+
+Modifier la barre du haut :
+
+Supprimer :
+"Créer séance"
+
+Garder uniquement :
+- Accueil
+- Favoris
+
+Le bouton "Générer une séance" reste visible à droite.
+
+------------------------------------------------
+
+2. LOGO
+
+Améliorer le logo "Coach IA".
+
+Style souhaité :
+- effet translucide
+- effet glassmorphism (style Apple)
+- léger flou derrière
+- léger contour lumineux
+
+Le logo doit paraître moderne et premium.
+
+------------------------------------------------
+
+3. PAGE D'ACCUEIL
+
+Conserver le design actuel mais garder un fond dynamique :
+
+- gradient doux bleu foncé → vert
+- animation très lente du gradient
+
+Titre principal :
+
+"Créez vos séances d'entraînement en 30 secondes avec l'IA"
+
+Sous-titre :
+
+"L'intelligence artificielle au service des coachs sportifs."
+
+Bouton principal :
+
+"Créer ma séance ⚡"
+
+------------------------------------------------
+
+4. PREMIÈRE QUESTION (CHOIX DU SPORT)
+
+Ajouter des emojis :
+
+⚽ Football  
+🏊 Natation
+
+Améliorer le design :
+
+- rapprocher les cartes
+- réduire l'espace vide entre les blocs
+- rendre la grille plus compacte
+
+Objectif :
+une interface plus dynamique et moins vide.
+
+------------------------------------------------
+
+5. AMÉLIORER LES CARTES DE SÉLECTION
+
+Pour toutes les questions :
+
+- réduire les espaces entre les cartes
+- aligner les éléments plus proches
+- donner une sensation de densité visuelle
+
+Animations :
+
+Quand une carte est sélectionnée :
+
+- légère animation scale (1 → 1.05)
+- glow vert
+- check animé
+
+------------------------------------------------
+
+6. PROGRESSION
+
+La barre "Étape X sur 10" doit :
+
+- s'animer doucement
+- remplir progressivement
+- avoir un léger effet glow vert
+
+------------------------------------------------
+
+7. BOUTON SUIVANT
+
+Le bouton "Suivant" doit :
+
+- être bien visible
+- avoir un effet glow vert
+- avoir une légère animation hover
+
+------------------------------------------------
+
+8. PAGE DE RÉSULTAT (FEEDBACK UTILISATEUR)
+
+Ajouter la question :
+
+"Cette séance est-elle utile ?"
+
+Deux boutons :
+
+Oui  
+Non
+
+Design :
+
+- bouton OUI → vert
+- bouton NON → rouge
+
+Animations :
+
+- léger effet hover
+- feedback visuel quand on clique
+
+Ensuite afficher un champ :
+
+"Suggestions pour améliorer

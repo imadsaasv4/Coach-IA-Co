@@ -28,7 +28,6 @@ export function Header() {
 
   const navLinks = [
     { name: "Accueil", path: "/" },
-    { name: "Créer séance", path: "/create" },
     { name: "Favoris", path: "/favorites" },
   ];
 
@@ -43,13 +42,14 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           
           {/* Logo */}
-          <div className="flex-shrink-0 cursor-pointer hover-elevate" onClick={() => setLocation("/")}>
-            <div className="flex items-center gap-2 group">
-              <div className="bg-primary/10 p-2 rounded-xl group-hover:bg-primary/20 transition-colors">
-                <Activity className="w-6 h-6 text-primary" />
+          <div className="flex-shrink-0 cursor-pointer" onClick={() => setLocation("/")}>
+            <div className="flex items-center gap-2.5 group">
+              <div className="relative p-2 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 shadow-lg shadow-primary/10 group-hover:shadow-primary/25 group-hover:border-primary/30 transition-all duration-300">
+                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/20 to-transparent opacity-80" />
+                <Activity className="relative w-5 h-5 text-primary drop-shadow-[0_0_6px_rgba(34,197,94,0.6)]" />
               </div>
-              <span className="font-display font-bold text-xl tracking-tight text-foreground">
-                Coach <span className="text-primary">IA</span>
+              <span className="font-display font-bold text-xl tracking-tight">
+                Coach <span className="text-primary drop-shadow-[0_0_8px_rgba(34,197,94,0.4)]">IA</span>
               </span>
             </div>
           </div>
